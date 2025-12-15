@@ -1,0 +1,18 @@
+Model trainable parameters: 60422
+Final Test Accuracy (on held-out set): 0.9009
+
+Classification Report:
+              precision    recall  f1-score   support
+
+        Walk       0.88      0.95      0.91       496
+     Walk_UP       0.92      0.90      0.91       471
+   Walk_DOWN       0.91      0.85      0.88       420
+         Sit       0.82      0.87      0.84       491
+       Stand       0.88      0.86      0.87       532
+         Lay       0.99      0.97      0.98       537
+
+    accuracy                           0.90      2947
+   macro avg       0.90      0.90      0.90      2947
+weighted avg       0.90      0.90      0.90      2947
+
+Confusion matrix saved as cnn_test_confusion_matrix.png

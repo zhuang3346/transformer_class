@@ -1,0 +1,82 @@
+===================================================================================================
+基于智能手机的人类活动识别数据集
+版本 1.0
+===================================================================================================
+Jorge L. Reyes-Ortiz(1,2), Davide Anguita(1), Alessandro Ghio(1), Luca Oneto(1), Xavier Parra(2)
+1 - Smartlab - 非线性复杂系统实验室
+DITEN - 意大利热那亚大学，热那亚 (I-16145)
+2 - CETpD - 依赖护理与自主生活技术研究中心
+西班牙加泰罗尼亚理工大学 (BarcelonaTech)，Vilanova i la Geltrú (08800)
+activityrecognition '@' smartlab.ws
+===================================================================================================
+
+实验由30名年龄在19-48岁的志愿者参与。每人佩戴一部智能手机（Samsung Galaxy S II）在腰部，完成六项活动（步行、上楼、下楼、坐、站、躺）。通过手机内置的加速度计和陀螺仪，以50Hz的恒定速率采集三轴线性加速度和三轴角速度。实验过程被录像以便手动标注数据。所得数据集被随机分为两组，70%的志愿者用于生成训练数据，30%用于测试数据。
+
+传感器信号（加速度计和陀螺仪）经过噪声滤波预处理，并以2.56秒宽、50%重叠的固定宽度滑动窗口采样（每窗口128个采样点）。加速度信号包含重力和身体运动分量，通过巴特沃斯低通滤波器分离为身体加速度和重力分量。重力分量假定只包含低频成分，因此使用截止频率为0.3Hz的滤波器。从每个窗口中，通过计算时域和频域变量获得特征向量。详细特征见“features_info.txt”。
+
+每条记录包含：
+======================================
+
+- 来自加速度计的三轴加速度（总加速度）和估算的身体加速度。
+- 来自陀螺仪的三轴角速度。
+- 包含时域和频域变量的561维特征向量。
+- 活动标签。
+- 执行实验的志愿者编号。
+
+数据集包含以下文件：
+=========================================
+
+- 'README.txt'
+
+- 'features_info.txt'：特征变量说明。
+
+- 'features.txt'：所有特征列表。
+
+- 'activity_labels.txt'：类别标签与活动名称对应表。
+
+- 'train/X_train.txt'：训练集。
+
+- 'train/y_train.txt'：训练标签。
+
+- 'test/X_test.txt'：测试集。
+
+- 'test/y_test.txt'：测试标签。
+
+训练和测试数据均包含以下文件，描述方式相同：
+
+- 'train/subject_train.txt'：每行标识执行该窗口样本活动的志愿者，范围1-30。
+
+- 'train/Inertial Signals/total_acc_x_train.txt'：手机加速度计X轴的加速度信号，单位为标准重力加速度“g”。每行是128维向量。Y、Z轴文件描述相同。
+
+- 'train/Inertial Signals/body_acc_x_train.txt'：通过从总加速度中减去重力获得的身体加速度信号。
+
+- 'train/Inertial Signals/body_gyro_x_train.txt'：每个窗口样本的陀螺仪角速度向量，单位为弧度/秒。
+
+备注：
+======
+- 特征已归一化，范围在[-1,1]。
+- 每个特征向量为文本文件中的一行。
+- 加速度（总加速度和身体加速度）单位为g（地球重力加速度9.80665 m/s²）。
+- 陀螺仪单位为弧度/秒。
+- 实验视频及六项活动示例可见：http://www.youtube.com/watch?v=XOEN9W05_4A
+
+如需更多信息，请联系：activityrecognition '@' smartlab.ws
+
+许可：
+========
+在出版物中使用本数据集，必须引用以下文献 [1]：
+
+[1] Davide Anguita, Alessandro Ghio, Luca Oneto, Xavier Parra, Jorge L. Reyes-Ortiz. A Public Domain Dataset for Human Activity Recognition Using Smartphones. 21th European Symposium on Artificial Neural Networks, Computational Intelligence and Machine Learning, ESANN 2013. 比利时布鲁日，2013年4月24-26日。
+
+本数据集按“原样”分发，作者及其机构对其使用或误用不承担任何明示或暗示的责任。禁止任何商业用途。
+
+其他相关文献：
+===========================
+[2] Davide Anguita, Alessandro Ghio, Luca Oneto, Xavier Parra, Jorge L. Reyes-Ortiz.  Energy Efficient Smartphone-Based Activity Recognition using Fixed-Point Arithmetic. Journal of Universal Computer Science. Special Issue in Ambient Assisted Living: Home Care.   Volume 19, Issue 9. May 2013
+
+[3] Davide Anguita, Alessandro Ghio, Luca Oneto, Xavier Parra and Jorge L. Reyes-Ortiz. Human Activity Recognition on Smartphones using a Multiclass Hardware-Friendly Support Vector Machine. 4th International Workshop of Ambient Assited Living, IWAAL 2012, 西班牙维多利亚-加斯泰兹，2012年12月3-5日。Lecture Notes in Computer Science 2012, pp 216-223.
+
+[4] Jorge Luis Reyes-Ortiz, Alessandro Ghio, Xavier Parra-Llanas, Davide Anguita, Joan Cabestany, Andreu Català. Human Activity and Motion Disorder Recognition: Towards Smarter Interactive Cognitive Environments. 21th European Symposium on Artificial Neural Networks, Computational Intelligence and Machine Learning, ESANN 2013. 比利时布鲁日，2013年4月24-26日。
+
+==================================================================================================
+Jorge L. Reyes-Ortiz, Alessandro Ghio, Luca Oneto, Davide Anguita, Xavier Parra. 2013年11月
